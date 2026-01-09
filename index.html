@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TurnDetect | Free Turnitin Alternative</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;800&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- html2pdf.js for direct PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'Tajawal', 'sans-serif'],
+              serif: ['Merriweather', 'serif'],
+            },
+            colors: {
+              brand: {
+                50: '#f0f9ff', 
+                100: '#e0f2fe',
+                400: '#38bdf8',
+                500: '#0ea5e9', 
+                600: '#0284c7',
+                700: '#0369a1',
+                900: '#0c4a6e'
+              },
+              accent: {
+                500: '#3b82f6', 
+                600: '#2563eb'
+              },
+              turnitin: {
+                red: '#cf102d',
+                gray: '#333333',
+                bg: '#f1f1f1'
+              }
+            },
+            boxShadow: {
+              'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Inter', 'Tajawal', sans-serif;
+        background-color: #f8fafc;
+      }
+      
+      /* Smooth Scrolling */
+      html { scroll-behavior: smooth; }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+      
+      /* Glassmorphism Utilities */
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      /* PDF/Print Container Styles */
+      #pdf-export-container {
+        width: 794px; /* A4 width in pixels at 96dpi approx */
+        background: white;
+        margin: 0 auto;
+        color: black;
+      }
+
+      /* PRINT STYLES */
+      @media print {
+        @page { 
+          size: A4; 
+          margin: 0; 
+        }
+        
+        body, html, #root { 
+          background: white !important; 
+          font-family: 'Tajawal', 'Merriweather', serif !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          width: 100% !important;
+          height: auto !important;
+          overflow: visible !important;
+        }
+
+        .no-print { 
+          display: none !important; 
+        }
+
+        .print\:block {
+            display: block !important;
+        }
+      }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://esm.sh/react@19.2.3/",
+        "react": "https://esm.sh/react@19.2.3",
+        "react-dom/": "https://esm.sh/react-dom@19.2.3/",
+        "@google/genai": "https://esm.sh/@google/genai@1.34.0",
+        "pdfjs-dist": "https://esm.sh/pdfjs-dist@4.0.379",
+        "mammoth": "https://esm.sh/mammoth@1.6.0"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
